@@ -3,6 +3,6 @@ module cl.duoc.escenaviva.escenaviva {
     requires javafx.fxml;
 
 
-    opens cl.duoc.escenaviva.escenaviva to javafx.fxml;
-    exports cl.duoc.escenaviva.escenaviva;
+    opens cl.duoc.escenaviva to javafx.fxml;
+    exports cl.duoc.escenaviva;
 }
