@@ -15,6 +15,6 @@
     </padding>
 
     <children>
-        <Label>hola</Label>
+        <Label>chao</Label>
     </children>
 </VBox>
