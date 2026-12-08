@@ -2,14 +2,16 @@ package cl.duoc.escenaviva.model;
 import java.time.LocalDate;
 
 public class EncargoUtileria extends EncargoEscenografia {
+
+// ATRIBUTOS
     private int objetos;
     private String detalle;
 
+// CONSTRUCTOR
     public EncargoUtileria( String codigo, String descripcion,
-                            LocalDate fechaRegistro, String estado,
-                            String compania, int objetos,
+                            CompaniaTeatral compania, int objetos,
                             String detalle) {
-        super(codigo, descripcion, fechaRegistro, estado, compania);
+        super(codigo, descripcion, compania);
 
         setObjetos(objetos);
         setDetalle(detalle);
@@ -45,6 +47,7 @@ public class EncargoUtileria extends EncargoEscenografia {
     }
 
 // CALCULAR VALOR Y RECARGO POR DETALLE
+    @Override
     public int calcularValor(){
         int recargo = 0;
 
@@ -55,7 +58,6 @@ public class EncargoUtileria extends EncargoEscenografia {
         }
         return objetos * 3000 + recargo;
     }
-
 
 
 }
