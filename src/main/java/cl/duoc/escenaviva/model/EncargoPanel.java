@@ -1,13 +1,13 @@
 package cl.duoc.escenaviva.model;
-import java.time.LocalDate;
 
 public class EncargoPanel extends EncargoEscenografia {
     private float ancho;
     private float alto;
     private String material;
 
-    public EncargoPanel(String codigo, String descripcion, LocalDate fechaRegistro, String estado, String compania, float alto, float ancho, String material) {
-        super(codigo, descripcion, fechaRegistro, estado, compania);
+    public EncargoPanel(String codigo, String descripcion, CompaniaTeatral compania, float alto,
+            float ancho, String material) {
+        super(codigo, descripcion, compania);
 
         setAlto(alto);
         setAncho(ancho);
@@ -58,6 +58,7 @@ public class EncargoPanel extends EncargoEscenografia {
     }
 
 // CALCULO DE PRECIOS
+    @Override
     public int calcularValor(){
         int recargo = 0;
 
