@@ -12,7 +12,7 @@ import java.util.Properties;
 public class ConexionBD {
 
     private static final String ARCHIVO =
-            "/database.properties";
+            "/database.properties.example";
 
     private ConexionBD() {
     }
@@ -52,7 +52,7 @@ public class ConexionBD {
 
                 throw new IllegalStateException(
                         "No se encontró "
-                                + "database.properties"
+                                + "database.properties.example"
                 );
             }
 
@@ -64,7 +64,7 @@ public class ConexionBD {
 
             throw new IllegalStateException(
                     "No fue posible cargar "
-                            + "database.properties",
+                            + "database.properties.example",
                     e
             );
         }
