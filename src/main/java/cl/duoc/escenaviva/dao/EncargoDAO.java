@@ -6,7 +6,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 public interface EncargoDAO {
-    List<EncargoEscenografia>listar();
+    List<EncargoEscenografia>listar() throws SQLException;
 
     void registrar(EncargoEscenografia encargoEscenografia)
             throws SQLException;

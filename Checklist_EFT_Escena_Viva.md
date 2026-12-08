@@ -86,7 +86,7 @@ Mantenedor JavaFX con base de datos para el caso Taller de escenografía Escena 
 - [ ] Script SQL con tabla `compania` y tabla de encargos
 - [ ] Clave foránea de encargos hacia compañía (relación 1 a muchos)
 - [ ] `ConexionBD` lee los datos desde `db.properties`
-- [ ] `CompaniaDAO` con sus operaciones
+- [ ] `CompaniaJdbcDAO` con sus operaciones
 - [ ] `EncargoDAO.agregar()`
 - [ ] `EncargoDAO.listar()`
 - [ ] `EncargoDAO.buscar(texto)`
