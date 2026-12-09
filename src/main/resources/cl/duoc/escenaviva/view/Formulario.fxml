@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Vista secundaria "Nuevo / Editar encargo" (RF1, RF4). Se carga dentro del MainLayout. -->
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.escenaviva.controller.FormularioController"
+            stylesheets="@styles/styles.css" fitToWidth="true" styleClass="scroll-transparente">
+
+    <fx:define>
+        <ToggleGroup fx:id="grupoTipo"/>
+    </fx:define>
+
+    <VBox spacing="16">
+
+        <!-- Encabezado -->
+        <Hyperlink fx:id="lnkVolver" text="Volver a Todos los Encargos" onAction="#onCancelar"
+                   styleClass="link-volver"/>
+        <HBox alignment="CENTER_LEFT">
+            <VBox spacing="2">
+                <Label fx:id="lblTitulo" text="Nuevo Encargo" styleClass="titulo-vista"/>
+                <Label fx:id="lblSubtitulo" text="Completa los datos de la solicitud de escenografía"
+                       styleClass="subtitulo-vista"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblEstadoBadge" text="Estado: Registrado"/>
+        </HBox>
+
+        <!-- Tarjeta con el formulario en dos columnas -->
+        <VBox styleClass="tarjeta" spacing="20">
+            <GridPane hgap="24">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50"/>
+                    <ColumnConstraints percentWidth="50"/>
+                </columnConstraints>
+
+                <!-- ===== Columna izquierda: datos comunes ===== -->
+                <VBox spacing="16" GridPane.columnIndex="0">
+
+                    <!-- C4 / RF1: compañía existente o nueva -->
+                    <VBox spacing="6">
+                        <Label text="Compañía Teatral" styleClass="etiqueta"/>
+                        <HBox spacing="8">
+                            <ComboBox fx:id="cmbCompania" promptText="Seleccionar compañía..."
+                                      maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                            <ToggleButton fx:id="btnNuevaCompania" text="Nueva" styleClass="btn-contorno"/>
+                        </HBox>
+                        <!-- Se muestra solo al presionar "Nueva" -->
+                        <HBox fx:id="boxNuevaCompania" spacing="8" visible="false" managed="false">
+                            <TextField fx:id="txtCodigoCompania" promptText="CIA-004" prefWidth="110"/>
+                            <TextField fx:id="txtNombreCompania" promptText="Nombre de la compañía"
+                                       HBox.hgrow="ALWAYS"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- C5: identificador -->
+                    <VBox spacing="6">
+                        <Label text="Identificador" styleClass="etiqueta"/>
+                        <HBox fx:id="boxCodigo" styleClass="campo-con-icono" alignment="CENTER_LEFT" spacing="6">
+                            <StackPane fx:id="iconoCodigo"/>
+                            <TextField fx:id="txtCodigo" promptText="ESC-0001" styleClass="campo-interno"
+                                       HBox.hgrow="ALWAYS"/>
+                        </HBox>
+                        <Label fx:id="lblAyudaCodigo" text="Formato ESC-0000. No se puede cambiar después."
+                               styleClass="ayuda"/>
+                    </VBox>
+
+                    <!-- Fecha de registro: la asigna el modelo (LocalDate.now()) -->
+                    <VBox spacing="6">
+                        <Label text="Fecha de Registro" styleClass="etiqueta"/>
+                        <HBox styleClass="campo-con-icono,campo-bloqueado" alignment="CENTER_LEFT" spacing="6">
+                            <StackPane fx:id="iconoFecha"/>
+                            <TextField fx:id="txtFecha" editable="false" focusTraversable="false"
+                                       styleClass="campo-interno" HBox.hgrow="ALWAYS"/>
+                        </HBox>
+                    </VBox>
+
+                    <VBox spacing="6">
+                        <Label text="Descripción" styleClass="etiqueta"/>
+                        <TextArea fx:id="txtDescripcion" prefRowCount="3" wrapText="true"
+                                  promptText="Descripción de la solicitud o detalle de fabricación..."/>
+                    </VBox>
+
+                    <!-- C6: al registrar se muestra fijo en Registrado; al editar se puede cambiar -->
+                    <VBox fx:id="boxEstadoInicial" spacing="6">
+                        <Label text="Estado Inicial" styleClass="etiqueta"/>
+                        <HBox>
+                            <Label text="Registrado" styleClass="badge,badge-registrado"/>
+                        </HBox>
+                        <Label text="Todo encargo nuevo comienza en estado Registrado" styleClass="ayuda"/>
+                    </VBox>
+                    <VBox fx:id="boxEstadoEditar" spacing="6" visible="false" managed="false">
+                        <Label text="Estado" styleClass="etiqueta"/>
+                        <ComboBox fx:id="cmbEstado" maxWidth="Infinity"/>
+                    </VBox>
+                </VBox>
+
+                <!-- ===== Columna derecha: tipo y datos propios (RF6) ===== -->
+                <VBox spacing="16" GridPane.columnIndex="1">
+                    <VBox spacing="6">
+                        <Label text="Tipo de Encargo" styleClass="etiqueta"/>
+                        <HBox styleClass="segmentado">
+                            <ToggleButton fx:id="tgPanel" text="Panel" toggleGroup="$grupoTipo"
+                                          maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="segmento"/>
+                            <ToggleButton fx:id="tgUtileria" text="Utilería" toggleGroup="$grupoTipo"
+                                          maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="segmento"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Datos de Panel -->
+                    <VBox fx:id="boxPanel" styleClass="caja-tipo" spacing="10">
+                        <Label fx:id="lblTituloPanel" text="Datos de Panel" styleClass="titulo-caja"/>
+                        <HBox spacing="12">
+                            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                                <Label text="Ancho (0,5 - 5 m)" styleClass="ayuda"/>
+                                <HBox styleClass="campo-sufijo" alignment="CENTER_LEFT">
+                                    <TextField fx:id="txtAncho" promptText="Ej: 1,5" styleClass="campo-interno"
+                                               HBox.hgrow="ALWAYS"/>
+                                    <Label text="m" styleClass="sufijo"/>
+                                </HBox>
+                            </VBox>
+                            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                                <Label text="Alto (0,5 - 5 m)" styleClass="ayuda"/>
+                                <HBox styleClass="campo-sufijo" alignment="CENTER_LEFT">
+                                    <TextField fx:id="txtAlto" promptText="Ej: 2,0" styleClass="campo-interno"
+                                               HBox.hgrow="ALWAYS"/>
+                                    <Label text="m" styleClass="sufijo"/>
+                                </HBox>
+                            </VBox>
+                        </HBox>
+                        <VBox spacing="4">
+                            <Label text="Material" styleClass="ayuda"/>
+                            <ComboBox fx:id="cmbMaterial" promptText="Seleccionar material..." maxWidth="Infinity"/>
+                        </VBox>
+                    </VBox>
+
+                    <!-- Datos de Utilería -->
+                    <VBox fx:id="boxUtileria" styleClass="caja-tipo" spacing="10">
+                        <Label fx:id="lblTituloUtileria" text="Datos de Utilería" styleClass="titulo-caja"/>
+                        <HBox spacing="12">
+                            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                                <Label text="Objetos (1 - 20)" styleClass="ayuda"/>
+                                <TextField fx:id="txtObjetos" promptText="Ej: 12"/>
+                            </VBox>
+                            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                                <Label text="Detalle" styleClass="ayuda"/>
+                                <ComboBox fx:id="cmbDetalle" promptText="Seleccionar detalle..."
+                                          maxWidth="Infinity"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Valor calculado en vivo con calcularValor() -->
+                    <VBox styleClass="caja-valor" spacing="2">
+                        <Label fx:id="lblValor" text="Valor Estimado: -" styleClass="valor-estimado"/>
+                        <Label text="Calculado con IValorizable.calcularValor()" styleClass="ayuda-valor"/>
+                    </VBox>
+                </VBox>
+            </GridPane>
+
+            <!-- C7: mensaje que indica qué corregir -->
+            <Label fx:id="lblError" styleClass="mensaje-error" wrapText="true" maxWidth="Infinity"
+                   visible="false" managed="false"/>
+
+            <HBox spacing="8" alignment="CENTER_RIGHT">
+                <Button text="Cancelar" onAction="#onCancelar" cancelButton="true" styleClass="btn-secundario"/>
+                <Button fx:id="btnGuardar" text="Guardar Encargo" onAction="#onGuardar"
+                        styleClass="btn-primario"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</ScrollPane>
