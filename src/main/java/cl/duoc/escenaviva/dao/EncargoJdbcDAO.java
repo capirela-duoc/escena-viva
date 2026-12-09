@@ -168,7 +168,7 @@ public class EncargoJdbcDAO implements EncargoDAO {
 
             sentencia.setString(
                     5,
-                    encargoEscenografia.getCompaniaTeatral().getCodigo()
+                    encargoEscenografia.getCompania().getCodigo()
             );
 
             // tipo, ancho, alto, material, objetos, detalle: posiciones 6 a 11

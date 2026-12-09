@@ -1,4 +1,4 @@
-module cl.duoc.escenaviva.escenaviva {
+module cl.duoc.escenaviva {
     requires javafx.controls;
     requires javafx.fxml;
     requires java.sql;
