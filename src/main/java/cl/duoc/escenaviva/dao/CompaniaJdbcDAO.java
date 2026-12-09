@@ -51,7 +51,7 @@ public class CompaniaJdbcDAO implements CompaniaDAO {
     public void agregar(CompaniaTeatral companiaTeatral) throws SQLException {
         String sql = """
                 INSERT into compania (codigo, nombre)
-                VALUES (?,?
+                VALUES (?,?)
                 """;
 
         try (Connection conexion =
