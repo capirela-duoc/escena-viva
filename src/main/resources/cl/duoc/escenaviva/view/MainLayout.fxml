@@ -1,20 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
 
-<VBox>
-    <padding>
-        <Insets top="18" right="18" bottom="18" left="18"/>
-    </padding>
+<!-- Marco de la aplicación: menú lateral (left) + área donde el Navegador pone cada vista (center) -->
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.escenaviva.controller.MainLayoutController"
+            styleClass="app" stylesheets="@styles/styles.css">
 
-    <children>
-        <Label>main</Label>
-    </children>
-</VBox>
+    <!-- ===== Menú lateral ===== -->
+    <left>
+        <VBox styleClass="sidebar" prefWidth="240">
+            <HBox styleClass="sidebar-logo" alignment="CENTER_LEFT" spacing="10">
+                <SVGPath styleClass="logo-icono"
+                         content="M3 3h9v6a4.5 4.5 0 0 1-9 0V3zm2 2v4a2.5 2.5 0 0 0 5 0V5H5zm8 4h8v6a4.5 4.5 0 0 1-9 0v-3.2A6.5 6.5 0 0 0 13 9z"/>
+                <VBox spacing="0">
+                    <Label text="Escena Viva" styleClass="logo-texto"/>
+                    <Label text="Taller de Escenografía v1.0" styleClass="logo-subtexto"/>
+                </VBox>
+            </HBox>
+
+            <VBox styleClass="sidebar-menu" spacing="6">
+                <Button fx:id="navEncargos" text="Encargos" onAction="#onEncargos"
+                        styleClass="nav-item" maxWidth="Infinity"/>
+                <Button fx:id="navCrear" text="Crear Encargo" onAction="#onCrearEncargo"
+                        styleClass="nav-item" maxWidth="Infinity"/>
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- ===== Contenido: aquí el Navegador pone Principal.fxml o Formulario.fxml ===== -->
+    <center>
+        <StackPane fx:id="areaContenido" styleClass="contenido"/>
+    </center>
+</BorderPane>
