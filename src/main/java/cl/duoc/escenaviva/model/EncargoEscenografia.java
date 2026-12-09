@@ -70,11 +70,6 @@ public abstract class EncargoEscenografia implements IValorizable {
         this.estado = estado;
     }
 
-    // OBTENER Y VALIDAR LA COMPAÑIA TEATRAL
-    public CompaniaTeatral getCompaniaTeatral() {
-        return compania;
-    }
-
     public void setCompania(CompaniaTeatral compania) {
         if (compania == null) {
             throw new IllegalArgumentException("La compañía teatral es obligatoria");

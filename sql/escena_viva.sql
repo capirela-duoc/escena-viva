@@ -5,6 +5,8 @@
 --  Todos los datos son ficticios (C8).
 -- =====================================================================
 
+SET NAMES utf8mb4;
+
 DROP DATABASE IF EXISTS escena_viva;
 CREATE DATABASE escena_viva
   CHARACTER SET utf8mb4
