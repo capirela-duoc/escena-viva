@@ -12,11 +12,11 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         URL rutaFxml = App.class.getResource(
-                "/cl/duoc/escenaviva/view/Principal.fxml");
+                "/cl/duoc/escenaviva/view/MainLayout.fxml");
 
         if (rutaFxml == null) {
             throw new IllegalStateException(
-                    "No se encontró el archivo Principal.fxml.");
+                    "No se encontró el archivo MainLayout.fxml.");
         }
 
         FXMLLoader cargador = new FXMLLoader(rutaFxml);
