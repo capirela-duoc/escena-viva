@@ -218,6 +218,14 @@
     -fx-alignment: CENTER_LEFT;
     -fx-text-fill: -texto-cuerpo;
 }
+/* I2: cada fila con un tono según su estado (FilaEstado.java).
+   Hover y selección se mantienen porque esas reglas son más específicas. */
+.tabla .table-row-cell.fila-registrado { -fx-background-color: #F5FAFE; }
+.tabla .table-row-cell.fila-en_proceso { -fx-background-color: #FFFBEB; }
+.tabla .table-row-cell.fila-listo      { -fx-background-color: #F0FDF4; }
+.tabla .table-row-cell.fila-cerrado    { -fx-background-color: #F9FAFB; }
+.tabla .table-row-cell.fila-cerrado .table-cell { -fx-text-fill: #9CA3AF; }
+
 .tabla .col-codigo { -fx-font-weight: bold; }
 .tabla .col-codigo.table-cell { -fx-text-fill: -espresso; }
 .tabla .col-centro.table-cell { -fx-alignment: CENTER; }

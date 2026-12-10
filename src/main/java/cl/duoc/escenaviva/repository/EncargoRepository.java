@@ -75,7 +75,7 @@ public class EncargoRepository {
 
         if (nuevoEncargo.getEstado() != Estado.REGISTRADO) {
             throw new IllegalArgumentException(
-                    "Un encargo nuev debe partir en estado 'Registrado'"
+                    "Un encargo nuevo debe partir en estado 'Registrado'"
             );
         }
 
@@ -149,7 +149,7 @@ public class EncargoRepository {
     }
 
     private void validarEstadoAvanceEncargo(EncargoEscenografia encargoAnterior,
-                                      EncargoEscenografia encargoActualizado) {
+                                            EncargoEscenografia encargoActualizado) {
         validarNoCerrado(encargoAnterior, "editar");
 
         int posicionEstadoAnterior =
@@ -159,10 +159,10 @@ public class EncargoRepository {
                 encargoActualizado.getEstado().ordinal();
 
         if (posicionEstadoNuevo != posicionEstadoAnterior
-            && posicionEstadoNuevo != posicionEstadoAnterior +1) {
+                && posicionEstadoNuevo != posicionEstadoAnterior +1) {
             throw new IllegalArgumentException(
                     "El estado sólo puede avanzar al siguiente: "
-            +  Estado.values()[posicionEstadoAnterior + 1]);
+                            +  Estado.values()[posicionEstadoAnterior + 1]);
         }
     }
 

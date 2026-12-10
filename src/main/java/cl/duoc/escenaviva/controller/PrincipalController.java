@@ -6,8 +6,10 @@ import cl.duoc.escenaviva.model.EncargoPanel;
 import cl.duoc.escenaviva.model.EncargoUtileria;
 import cl.duoc.escenaviva.model.Estado;
 import cl.duoc.escenaviva.repository.EncargoRepository;
+import cl.duoc.escenaviva.view.components.Alertas;
 import cl.duoc.escenaviva.view.components.CeldaAcciones;
 import cl.duoc.escenaviva.view.components.CeldaEstado;
+import cl.duoc.escenaviva.view.components.FilaEstado;
 import cl.duoc.escenaviva.view.components.Iconos;
 import cl.duoc.escenaviva.view.components.TarjetaIndicador;
 import javafx.beans.property.ReadOnlyObjectWrapper;
@@ -102,9 +104,10 @@ public class PrincipalController {
                 new ReadOnlyStringWrapper(describir(celda.getValue())));
 
         // C2: cada tipo calcula su valor con su propia regla (polimorfismo)
-        // Si les toca R4, cambien calcularValor() por encargoRepository.calcularValorFinal(...)
+        // R4: calcularValorFinal() aplica el 10 % si la compañía tiene 3 o más encargos
         colValor.setCellValueFactory(celda ->
-                new ReadOnlyStringWrapper(formatearPesos(celda.getValue().calcularValor())));
+                new ReadOnlyStringWrapper(formatearPesos(
+                        encargoRepository.calcularValorFinal(celda.getValue()))));
 
         colEstado.setCellValueFactory(celda ->
                 new ReadOnlyObjectWrapper<>(celda.getValue().getEstado()));
@@ -112,6 +115,9 @@ public class PrincipalController {
 
         // RF4 y RF5: botones lápiz y basurero de cada fila
         colAcciones.setCellFactory(columna -> new CeldaAcciones<>(this::editar, this::eliminar));
+
+        // I2: cada fila tiene un estilo distinto según el estado del encargo
+        tblEncargos.setRowFactory(tabla -> new FilaEstado());
     }
 
     private void ajustarAncho(TableColumn<EncargoEscenografia, ?> columna, double porcentaje) {
@@ -169,7 +175,7 @@ public class PrincipalController {
         List<String> companias = new ArrayList<>();
 
         for (EncargoEscenografia encargo : todos) {
-            suma += encargo.calcularValor();
+            suma += encargoRepository.calcularValorFinal(encargo);   // R4
 
             String codigoCompania = encargo.getCompania().getCodigo();
             if (!companias.contains(codigoCompania)) {
@@ -193,16 +199,23 @@ public class PrincipalController {
 
     /** RF4: abre el formulario con los datos del encargo cargados. */
     private void editar(EncargoEscenografia encargo) {
+        // R1: un encargo Cerrado no se puede editar, así que ni siquiera se abre el formulario
+        if (encargo.getEstado() == Estado.CERRADO) {
+            Alertas.crear(Alert.AlertType.WARNING, "No se puede editar",
+                    "El encargo " + encargo.getCodigo()
+                            + " está en estado Cerrado y ya no puede modificarse.").showAndWait();
+            return;
+        }
         Navegador.irAFormulario(encargo);
     }
 
     /** RF5: elimina el encargo después de pedir confirmación. */
     private void eliminar(EncargoEscenografia encargo) {
-        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        Alert confirmacion = Alertas.crear(Alert.AlertType.CONFIRMATION,
+                "¿Eliminar el encargo " + encargo.getCodigo() + "?",
+                encargo.getTipo() + " de " + encargo.getCompania().getNombre()
+                        + ". Esta acción no se puede deshacer.");
         confirmacion.setTitle("Eliminar encargo");
-        confirmacion.setHeaderText("¿Eliminar el encargo " + encargo.getCodigo() + "?");
-        confirmacion.setContentText(encargo.getTipo() + " de " + encargo.getCompania().getNombre()
-                + ". Esta acción no se puede deshacer.");
 
         Optional<ButtonType> respuesta = confirmacion.showAndWait();
         if (respuesta.isEmpty() || respuesta.get() != ButtonType.OK) {
@@ -216,9 +229,7 @@ public class PrincipalController {
 
         } catch (IllegalArgumentException e) {
             // Reglas de negocio, por ejemplo R1: un encargo Cerrado no se elimina
-            Alert aviso = new Alert(Alert.AlertType.WARNING, e.getMessage());
-            aviso.setHeaderText("No se pudo eliminar");
-            aviso.showAndWait();
+            Alertas.crear(Alert.AlertType.WARNING, "No se pudo eliminar", e.getMessage()).showAndWait();
 
         } catch (SQLException e) {
             mostrarError("No fue posible eliminar el encargo.", e.getMessage());
@@ -242,8 +253,6 @@ public class PrincipalController {
     }
 
     private void mostrarError(String mensaje, String detalle) {
-        Alert error = new Alert(Alert.AlertType.ERROR, detalle);
-        error.setHeaderText(mensaje);
-        error.showAndWait();
+        Alertas.crear(Alert.AlertType.ERROR, mensaje, detalle).showAndWait();
     }
 }

@@ -23,9 +23,11 @@ public class App extends Application {
 
         Parent raiz = cargador.load();
 
-        Scene escena = new Scene(raiz, 1000, 600);
+        Scene escena = new Scene(raiz, 1280, 760);
 
         stage.setTitle("Gestión de Escenografía - Escena Viva");
+        stage.setMinWidth(1100);
+        stage.setMinHeight(650);
 
         stage.setScene(escena);
 

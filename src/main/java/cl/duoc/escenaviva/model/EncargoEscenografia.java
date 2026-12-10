@@ -50,6 +50,9 @@ public abstract class EncargoEscenografia implements IValorizable {
         if (descripcion == null || descripcion.isBlank()) {
             throw new IllegalArgumentException("La descripción es obligatoria");
         }
+        if (descripcion.trim().length() > 150) {
+            throw new IllegalArgumentException("La descripción puede tener como máximo 150 caracteres");
+        }
         this.descripcion = descripcion.trim();
     }
 

@@ -9,6 +9,7 @@ import cl.duoc.escenaviva.model.EncargoUtileria;
 import cl.duoc.escenaviva.model.Estado;
 import cl.duoc.escenaviva.repository.CompaniaRepository;
 import cl.duoc.escenaviva.repository.EncargoRepository;
+import cl.duoc.escenaviva.view.components.Alertas;
 import cl.duoc.escenaviva.view.components.Iconos;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -100,7 +101,6 @@ public class FormularioController {
         cmbCompania.getItems().setAll(companiaRepository.listar());
         cmbMaterial.getItems().addAll("Cartón", "Madera", "Espuma");
         cmbDetalle.getItems().addAll("Simple", "Medio", "Complejo");
-        cmbEstado.getItems().addAll(Estado.values());
 
         // Datos de un encargo nuevo
         txtCodigo.setText(siguienteCodigo());
@@ -173,11 +173,15 @@ public class FormularioController {
         txtDescripcion.setText(encargo.getDescripcion());
         seleccionarCompania(encargo.getCompania());
 
-        // Al editar sí se puede cambiar el estado
+        // Al editar sí se puede cambiar el estado, pero solo al siguiente (R1)
         boxEstadoInicial.setVisible(false);
         boxEstadoInicial.setManaged(false);
         boxEstadoEditar.setVisible(true);
         boxEstadoEditar.setManaged(true);
+        cmbEstado.getItems().setAll(encargo.getEstado());
+        if (encargo.getEstado() != Estado.CERRADO) {
+            cmbEstado.getItems().add(encargo.getEstado().siguiente());
+        }
         cmbEstado.setValue(encargo.getEstado());
 
         // El tipo no cambia al editar
@@ -327,7 +331,9 @@ public class FormularioController {
                         leerEntero(txtObjetos, "La cantidad de objetos"), cmbDetalle.getValue());
             }
 
-            lblValor.setText("Valor Estimado: $" + FORMATO_NUMERO.format(encargo.calcularValor()));
+            // R4: el descuento depende de la compañía y se ve en la tabla
+            lblValor.setText("Valor Estimado (sin descuento): $"
+                    + FORMATO_NUMERO.format(encargo.calcularValor()));
 
         } catch (IllegalArgumentException e) {
             lblValor.setText("Valor Estimado: -");   // aún faltan datos o hay alguno inválido
@@ -425,8 +431,6 @@ public class FormularioController {
     }
 
     private void mostrarError(String mensaje, String detalle) {
-        Alert error = new Alert(Alert.AlertType.ERROR, detalle);
-        error.setHeaderText(mensaje);
-        error.showAndWait();
+        Alertas.crear(Alert.AlertType.ERROR, mensaje, detalle).showAndWait();
     }
 }

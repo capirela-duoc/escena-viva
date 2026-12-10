@@ -51,8 +51,8 @@ public class CompaniaRepository {
 
         if(buscarIndice(nuevaCompania.getCodigo()) >= 0) {
             throw  new IllegalArgumentException(
-                    "Ya existe una companía con el código :"
-                    + nuevaCompania.getCodigo());
+                    "Ya existe una compañía con el código: "
+                            + nuevaCompania.getCodigo());
         }
 
         dao.agregar(nuevaCompania);
