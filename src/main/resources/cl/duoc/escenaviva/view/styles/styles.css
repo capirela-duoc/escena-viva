@@ -3,8 +3,8 @@
    Basada en la "Pauta de Estilos - Escena Viva v1.0"
 
    1. Tokens (colores, tipografía)   5. Tabla
-   2. Menú lateral                    6. Píldoras de estado (C6 / I2)
-   3. Tarjetas e indicadores          7. Formulario
+   2. Menú lateral                    6. Píldoras de estado (C6)
+   3. Tarjetas                       7. Formulario
    4. Botones y campos                8. Mensajes y diálogos
    ========================================================= */
 
@@ -86,20 +86,6 @@
     -fx-padding: 20 24 20 24;
 }
 .titulo-caja { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: -espresso; }
-
-/* Componente TarjetaIndicador */
-.tarjeta-indicador {
-    -fx-background-color: -arena;
-    -fx-background-radius: 12;
-    -fx-border-color: -borde;
-    -fx-border-radius: 12;
-    -fx-padding: 18 20 18 20;
-}
-.indicador-circulo { -fx-fill: #E9DCCD; }
-.tarjeta-indicador .icono { -fx-fill: -madera; }
-.indicador-titulo { -fx-font-size: 13px; -fx-text-fill: -texto-cuerpo; }
-.indicador-valor { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: -espresso; }
-.indicador-subtitulo { -fx-font-size: 12px; -fx-text-fill: -texto-suave; }
 
 /* ---------- 4. Botones y campos ---------- */
 .btn-primario {
@@ -218,14 +204,6 @@
     -fx-alignment: CENTER_LEFT;
     -fx-text-fill: -texto-cuerpo;
 }
-/* I2: cada fila con un tono según su estado (FilaEstado.java).
-   Hover y selección se mantienen porque esas reglas son más específicas. */
-.tabla .table-row-cell.fila-registrado { -fx-background-color: #F5FAFE; }
-.tabla .table-row-cell.fila-en_proceso { -fx-background-color: #FFFBEB; }
-.tabla .table-row-cell.fila-listo      { -fx-background-color: #F0FDF4; }
-.tabla .table-row-cell.fila-cerrado    { -fx-background-color: #F9FAFB; }
-.tabla .table-row-cell.fila-cerrado .table-cell { -fx-text-fill: #9CA3AF; }
-
 .tabla .col-codigo { -fx-font-weight: bold; }
 .tabla .col-codigo.table-cell { -fx-text-fill: -espresso; }
 .tabla .col-centro.table-cell { -fx-alignment: CENTER; }

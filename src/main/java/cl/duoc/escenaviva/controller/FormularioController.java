@@ -173,15 +173,12 @@ public class FormularioController {
         txtDescripcion.setText(encargo.getDescripcion());
         seleccionarCompania(encargo.getCompania());
 
-        // Al editar sí se puede cambiar el estado, pero solo al siguiente (R1)
+        // Al editar se puede cambiar el estado, eligiéndolo de una lista cerrada (C7)
         boxEstadoInicial.setVisible(false);
         boxEstadoInicial.setManaged(false);
         boxEstadoEditar.setVisible(true);
         boxEstadoEditar.setManaged(true);
-        cmbEstado.getItems().setAll(encargo.getEstado());
-        if (encargo.getEstado() != Estado.CERRADO) {
-            cmbEstado.getItems().add(encargo.getEstado().siguiente());
-        }
+        cmbEstado.getItems().setAll(Estado.values());
         cmbEstado.setValue(encargo.getEstado());
 
         // El tipo no cambia al editar
@@ -241,7 +238,7 @@ public class FormularioController {
             Navegador.irAEncargos();
 
         } catch (IllegalArgumentException e) {
-            mostrarErrorValidacion(e.getMessage());   // validaciones del modelo y reglas del repository
+            mostrarErrorValidacion(e.getMessage());   // validaciones del modelo y del repository
 
         } catch (SQLException e) {
             mostrarError("No fue posible guardar el encargo.", e.getMessage());
@@ -331,8 +328,7 @@ public class FormularioController {
                         leerEntero(txtObjetos, "La cantidad de objetos"), cmbDetalle.getValue());
             }
 
-            // R4: el descuento depende de la compañía y se ve en la tabla
-            lblValor.setText("Valor Estimado (sin descuento): $"
+            lblValor.setText("Valor Estimado: $"
                     + FORMATO_NUMERO.format(encargo.calcularValor()));
 
         } catch (IllegalArgumentException e) {

@@ -85,10 +85,6 @@ CREATE TABLE encargo (
     )
 );
 
--- Apoyo para R2 (conteo por compañía) y R3 (conteo por tipo/estado)
-CREATE INDEX idx_encargo_compania    ON encargo (compania_codigo);
-CREATE INDEX idx_encargo_tipo_estado ON encargo (tipo, estado);
-
 -- ---------------------------------------------------------------------
 --  C5. El código no puede modificarse una vez registrado
 -- ---------------------------------------------------------------------
@@ -140,12 +136,6 @@ VALUES
 -- WHERE e.codigo LIKE CONCAT('%', ?, '%')
 --    OR c.nombre LIKE CONCAT('%', ?, '%')
 -- ORDER BY e.codigo;
-
--- R2: cantidad de encargos de una compañía (máximo 5)
--- SELECT COUNT(*) FROM encargo WHERE compania_codigo = ?;
-
--- R3: encargos activos de un tipo, sin contar los Cerrados (máximo 8)
--- SELECT COUNT(*) FROM encargo WHERE tipo = ? AND estado <> 'CERRADO';
 
 -- Siguiente código disponible (opcional, para sugerirlo en el formulario)
 -- SELECT CONCAT('ESC-', LPAD(COALESCE(MAX(CAST(SUBSTRING(codigo, 5) AS UNSIGNED)), 0) + 1, 4, '0'))

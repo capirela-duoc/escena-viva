@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import cl.duoc.escenaviva.view.components.TarjetaIndicador?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
@@ -11,7 +9,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<!-- Vista principal "Gestión de Encargos": indicadores + tabla. Se carga dentro del MainLayout. -->
+<!-- Vista principal "Gestión de Encargos": búsqueda + tabla. Se carga dentro del MainLayout. -->
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="cl.duoc.escenaviva.controller.PrincipalController"
       stylesheets="@styles/styles.css" spacing="24">
@@ -21,16 +19,6 @@
         <Label text="Gestión de Encargos" styleClass="titulo-vista"/>
         <Label text="Taller de Escenografía Escena Viva" styleClass="subtitulo-vista"/>
     </VBox>
-
-    <!-- Indicadores (I4) -->
-    <HBox fx:id="boxIndicadores" spacing="16">
-        <TarjetaIndicador fx:id="indTotal" titulo="Total Encargos" subtitulo="Registrados en el taller"
-                          icono="LISTA" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-        <TarjetaIndicador fx:id="indSuma" titulo="Suma Total" subtitulo="Valor total calculado"
-                          icono="DINERO" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-        <TarjetaIndicador fx:id="indCompanias" titulo="Compañías Activas" subtitulo="Con encargos registrados"
-                          icono="PERSONAS" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-    </HBox>
 
     <!-- Tabla de encargos (RF2) -->
     <VBox styleClass="tarjeta" spacing="16" VBox.vgrow="ALWAYS">
@@ -43,8 +31,6 @@
             <!-- RF3: búsqueda en tiempo real -->
             <TextField fx:id="txtBuscar" promptText="Buscar por código o compañía..."
                        prefWidth="260" styleClass="campo-busqueda"/>
-            <!-- I3: filtro por tipo -->
-            <ComboBox fx:id="cmbFiltroTipo" prefWidth="140"/>
             <Button text="Nuevo Encargo" onAction="#onNuevo" fx:id="btnNuevo" styleClass="btn-primario"/>
         </HBox>
 

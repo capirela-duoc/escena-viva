@@ -12,10 +12,6 @@ public enum Estado {
         this.texto = texto;
     }
 
-    public Estado siguiente() {
-        return this == CERRADO ? CERRADO : values()[ordinal() + 1];
-    }
-
     @Override
     public String toString() {
         return texto;
