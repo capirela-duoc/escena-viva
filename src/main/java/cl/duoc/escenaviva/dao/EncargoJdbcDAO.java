@@ -286,6 +286,8 @@ public class EncargoJdbcDAO implements EncargoDAO {
              WHERE codigo = ?
             """;
 
+
+
         try (Connection conexion =
                      ConexionBD.obtenerConexion();
 
